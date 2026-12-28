@@ -1,0 +1,11 @@
+{
+  "region_id": "demo-center",
+  "rect": [0.25, 0.20, 0.75, 1.0],
+  "confirm_hits": 3,
+  "clear_misses": 5,
+  "exit_margin_px": 32,
+  "exit_hold_ms": 1500,
+  "cooldown_ms": 10000,
+  "max_gap_ms": 500,
+  "result_ttl_ms": 200
+}

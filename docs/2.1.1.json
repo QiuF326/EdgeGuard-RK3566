@@ -1,0 +1,59 @@
+{
+  "version": "2.1.1",
+  "run_id": "rtspcheck-20261228T084534Z-3833",
+  "binary_sha256": "681485eb27aaffbbeacaaf27cb2a411d1ee2aa1fff34bce13ebc5ab68cad052d",
+  "model_sha256": "6eaec18e9f2863723db9f6b366fad555290b1299a93ba6aa4c6acc7c1bea433b",
+  "runtime_sha256": "4b6cc575bedf8952b13db4b1190fa3b3d2ac213f00be774ff6ccd19d651970c0",
+  "capture_source": "camera",
+  "pipeline_metrics": {
+    "elapsed_ms": 45128,
+    "captured": 1149,
+    "inferred": 727,
+    "encoded": 1125,
+    "inference_skipped": 421,
+    "encode_skipped": 0,
+    "person_results": 0,
+    "annotated": 0,
+    "expired": 0,
+    "events_queued": 0,
+    "events_saved": 0,
+    "recoveries": 0,
+    "rate_skipped": 23,
+    "encode_work_us_avg": 9150,
+    "preprocess_us_avg": 3105,
+    "rknn_us_avg": 58770,
+    "postprocess_us_avg": 59,
+    "capture_to_result_p95_ms_upper": 101,
+    "interrupted": 0
+  },
+  "source_lf_sha256": {
+    "CMakeLists.txt": "7f480fc986ad830b39082b8d4b22b0a0903b2862a6577862e7fc3e99d7c76465",
+    "src/ai/detector.cpp": "cd628c8d4227af4d2892a2ccca1ae6a5e14340f079588eff2a66c183942fddbe",
+    "src/ai/detector.h": "c606fb41a126cb544652c5b285ca40a0dda5106549276d2c0e7860ade6d573bb",
+    "src/ai/people.h": "7357416e67c3d857f20188fc3696231034672ca9a5c9edd1a86b0367573a3164",
+    "src/ai/score_gate.h": "461108c71d56666f40299b6fa4bc5ad5967e5c86f6e46b557dddca4b4e6021e6",
+    "src/alerts/region_alarm.h": "b81ae8df1ab9cfc5d772e1cbb2e607b22d24ed3b367872bf3a66c3ac6e80c571",
+    "src/alerts/region_alarm_io.cpp": "fa2c7e1e7d6637a9c25cf979c94f9bdd889438ab3ed55e07e8388f392ff183d7",
+    "src/alerts/region_alarm_io.h": "9cfd739a6e2216af4dfd11ab6ab09d450ba612023a30e1189f5a691d43f7dc8b",
+    "src/capture/camera.cpp": "7950fe420ccd6f14c7657926e850d09cc884c9744cf2a58d19e318f6d4a9c882",
+    "src/capture/camera.h": "e4dd667fa7cc7013f36198cc126fc64fe4456758ce93e5a070445537262d7cc8",
+    "src/capture/replay.cpp": "864289269385dcdd6bd2013595fa1f7deb9a3fb57d5fa34f62bd7c5a04717d86",
+    "src/capture/replay.h": "7a467ab09967a3a67675f98addcd95bd15fac30ced99353a83f4f95b3152ed1e",
+    "src/main.cpp": "8992f3576000f5671535137cc903a5105f5b86a1112b540effc79966a9ad7934",
+    "src/media/avc.cpp": "11d7d6e5ff751d1c0d52d336c4233c9aa8288420f289a44e5e0fd32fb66335de",
+    "src/media/avc.h": "a55dc8ffbea6f4dd9e7bfc8e78cc622f8735cc0b7faa1a74523d891c57876c0f"
+  },
+  "client": {
+    "decoded_frames": 347,
+    "stream_duration_seconds": 13.797999999999998,
+    "stream_pts_fps": 25.003623713581682,
+    "dimensions": [
+      [
+        1280,
+        720
+      ]
+    ],
+    "pts_errors_after_startup": 0,
+    "status": "PASS"
+  }
+}
