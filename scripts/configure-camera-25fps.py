@@ -46,6 +46,7 @@ def cmd(argv, name, check=True):
     return r
 
 
+stopped = False
 old = iq.read_bytes()
 m["iq_before_sha256"] = hashlib.sha256(old).hexdigest()
 save()
@@ -79,6 +80,7 @@ try:
             "IQ must already use fixed 25 FPS. No persistent IQ edits are made."
         )
     cmd(["systemctl", "stop", "rkaiq_3A.service"], "3a-stop")
+    stopped = True
     size = "1920x1080"
     for i, (name, pad, code) in enumerate(
         [
@@ -123,6 +125,7 @@ try:
         "vblank",
     )
     cmd(["systemctl", "start", "rkaiq_3A.service"], "3a-start")
+    stopped = False
     cmd(["media-ctl", "-d", "/dev/media0", "-p"], "media-after")
     m.update(
         status="CONFIGURED_REQUIRES_CAPTURE_VERIFICATION",
@@ -131,9 +134,10 @@ try:
     )
 except BaseException as exc:
     m.update(status="FAILED", error=str(exc))
-    # Restore exactly the pre-invocation tuning; leave recovery evidence explicit.
+    # Only restart a 3A service stopped during configuration.
     try:
-        cmd(["systemctl", "start", "rkaiq_3A.service"], "3a-recovery", False)
+        if stopped:
+            cmd(["systemctl", "start", "rkaiq_3A.service"], "3a-recovery")
     except BaseException as restore:
         m["restore_error"] = str(restore)
 finally:

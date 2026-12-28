@@ -51,7 +51,12 @@ run_id = (
 )
 run = root / "artifacts" / run_id
 run.mkdir(parents=True)
-sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
 snapshot = run / "region-config.json"
 snapshot.write_text(json.dumps(config, indent=2) + "\n")
 model = pathlib.Path(
@@ -104,6 +109,19 @@ m = {
 m["version"] = subprocess.check_output(
     [str(binary), "--version"], text=True, timeout=8
 ).strip()
+archive = root / "artifacts" / "versions" / m["version"] / "build.json"
+if archive.exists():
+    built = json.loads(archive.read_text())
+    if built["binary_sha256"] != m["binary_sha256"]:
+        raise SystemExit("Binary differs from the archived build with this version")
+    m["build_source_lf_sha256"] = built["source_lf_sha256"]
+    m["workspace_matches_build"] = built["source_lf_sha256"] == {
+        str(p.relative_to(root)): hashlib.sha256(
+            p.read_bytes().replace(b"\r\n", b"\n")
+        ).hexdigest()
+        for p in source
+        if p.is_file()
+    }
 m["speaker_mode"] = args.speaker
 speaker = Speaker(run, args.speaker)
 m["capture_source"] = "replay" if "--replay-script" in extra else "camera"

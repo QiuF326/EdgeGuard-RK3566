@@ -39,3 +39,6 @@ target_include_directories(edge_guard PRIVATE src/capture src/ai src/media src/a
 target_compile_options(edge_guard PRIVATE -Wall -Wextra)
 target_link_libraries(edge_guard PRIVATE ${OpenCV_LIBS} ${RKNN_RUNTIME_DIR}/librknnrt.so
   ${RGA} ${MPP} Threads::Threads ${ZLM}/aarch64/libmk_api.so)
+add_custom_command(TARGET edge_guard POST_BUILD
+  COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/scripts/archive-build.py $<TARGET_FILE:edge_guard>
+  VERBATIM)

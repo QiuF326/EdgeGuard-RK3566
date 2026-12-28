@@ -55,10 +55,20 @@ try:
         {"name": o.name, "shape": [d.dim_value for d in o.type.tensor_type.shape.dim]}
         for o in graph.graph.output
     ]
-    dataset = root / ".tools/coco128"
+    if (
+        m["onnx_sha256"]
+        != "62a3751662e06c678debb54b113c211d918f245ea6d3aea0b09fc418b8fc7705"
+    ):
+        raise RuntimeError("Unexpected YOLO11n model digest")
+    if (
+        hashlib.sha256((root / ".tools/coco128.zip").read_bytes()).hexdigest()
+        != "61e5e3028863d8ffc3b81d6a514603954889f0edd5e4b44c4ce60b2da99aeb8e"
+    ):
+        raise RuntimeError("Unexpected calibration archive digest")
+    dataset = run / "coco128"
     if not dataset.exists():
         with zipfile.ZipFile(root / ".tools/coco128.zip") as z:
-            z.extractall(root / ".tools")
+            z.extractall(run)
     images = sorted(dataset.glob("images/train2017/*.jpg"))
     if len(images) < 100:
         raise RuntimeError("expected at least 100 public calibration images")
@@ -76,7 +86,8 @@ try:
         left = (640 - rw) // 2
         canvas[top : top + rh, left : left + rw] = resized
         out = calibration / (str(i).zfill(4) + ".png")
-        assert cv2.imwrite(str(out), canvas)
+        if not cv2.imwrite(str(out), canvas):
+            raise RuntimeError("Cannot write calibration input")
         entries.append(str(out))
     listing = run / "calibration.txt"
     listing.write_text("\n".join(entries) + "\n")
