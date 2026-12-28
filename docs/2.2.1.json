@@ -1,0 +1,80 @@
+{
+  "version": "2.2.1",
+  "run_id": "hdmi-20261228T093214Z-4714",
+  "binary_sha256": "86f06d23cff3f6e9d344f48dbe9635aa8fdb612ccf7c83f45be35f6ea686ba70",
+  "model_sha256": "6eaec18e9f2863723db9f6b366fad555290b1299a93ba6aa4c6acc7c1bea433b",
+  "runtime_sha256": "4b6cc575bedf8952b13db4b1190fa3b3d2ac213f00be774ff6ccd19d651970c0",
+  "capture_source": "camera",
+  "pipeline_metrics": {
+    "elapsed_ms": 75155,
+    "captured": 1915,
+    "inferred": 1111,
+    "encoded": 1876,
+    "inference_skipped": 802,
+    "encode_skipped": 0,
+    "person_results": 827,
+    "annotated": 1405,
+    "expired": 0,
+    "events_queued": 3,
+    "events_saved": 3,
+    "recoveries": 0,
+    "rate_skipped": 38,
+    "encode_work_us_avg": 9917,
+    "preprocess_us_avg": 2975,
+    "rknn_us_avg": 64442,
+    "postprocess_us_avg": 109,
+    "capture_to_result_p95_ms_upper": 107,
+    "interrupted": 0
+  },
+  "workspace_matches_build": true,
+  "margin_comparison": {
+    "active_margin": 32,
+    "active_events": 3,
+    "events_0": 3,
+    "exits_0": 3,
+    "events_16": 3,
+    "exits_16": 3,
+    "events_32": 3,
+    "exits_32": 3,
+    "events_48": 3,
+    "exits_48": 3
+  },
+  "source_lf_sha256": {
+    "CMakeLists.txt": "702c2ebdec1f2934e9f094c3e571b5e55588955a5f7f4defa26f6591d313303c",
+    "src/ai/detector.cpp": "1fe601bef30a284e87cfcd38b278c7655eca1b136576c7142ecb96ffa854458d",
+    "src/ai/detector.h": "c606fb41a126cb544652c5b285ca40a0dda5106549276d2c0e7860ade6d573bb",
+    "src/ai/people.h": "7357416e67c3d857f20188fc3696231034672ca9a5c9edd1a86b0367573a3164",
+    "src/ai/score_gate.h": "461108c71d56666f40299b6fa4bc5ad5967e5c86f6e46b557dddca4b4e6021e6",
+    "src/alerts/policy_comparison.h": "94e702f24db1b3dfb831a8f38d3de337a636ac66844183f9e5d8ad776d105e79",
+    "src/alerts/region_alarm.h": "b81ae8df1ab9cfc5d772e1cbb2e607b22d24ed3b367872bf3a66c3ac6e80c571",
+    "src/alerts/region_alarm_io.cpp": "15d20d465b233674012da75aefdb651ff7516fc4840f39b4fc945b44c4cd5ac4",
+    "src/alerts/region_alarm_io.h": "9aab81f734fbc9853dc16ffd3522eb159587d388d201e24a073700733cce8fd2",
+    "src/capture/camera.cpp": "7950fe420ccd6f14c7657926e850d09cc884c9744cf2a58d19e318f6d4a9c882",
+    "src/capture/camera.h": "e4dd667fa7cc7013f36198cc126fc64fe4456758ce93e5a070445537262d7cc8",
+    "src/capture/replay.cpp": "864289269385dcdd6bd2013595fa1f7deb9a3fb57d5fa34f62bd7c5a04717d86",
+    "src/capture/replay.h": "7a467ab09967a3a67675f98addcd95bd15fac30ced99353a83f4f95b3152ed1e",
+    "src/main.cpp": "8f21a9bd132380c25e41e2001e242502146fce61f40d9b5d57b20b961854785a",
+    "src/media/avc.cpp": "11d7d6e5ff751d1c0d52d336c4233c9aa8288420f289a44e5e0fd32fb66335de",
+    "src/media/avc.h": "a55dc8ffbea6f4dd9e7bfc8e78cc622f8735cc0b7faa1a74523d891c57876c0f"
+  },
+  "client": {
+    "decoded_frames": 333,
+    "stream_duration_seconds": 13.249,
+    "stream_pts_fps": 24.983017586232922,
+    "dimensions": [
+      [
+        1280,
+        720
+      ]
+    ],
+    "pts_errors_after_startup": 0,
+    "pts_gaps_over_200ms": 0,
+    "status": "PASS"
+  },
+  "local_display": {
+    "frames_submitted": 175,
+    "sink": "mppvideodec + videoconvert + ximagesink",
+    "status": "NEEDS_REVIEW",
+    "notes": "Slow local display. The four margins agreed on this unlabelled camera session."
+  }
+}

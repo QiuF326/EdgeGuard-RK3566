@@ -17,6 +17,7 @@
 #include <deque>
 #include <fstream>
 #include <iostream>
+#include <sstream>
 #include <memory>
 #include <mutex>
 #include <stdexcept>
@@ -420,7 +421,7 @@ int main(int argc, char** argv) {
     });
     infer = std::thread([&] {
       try {
-        uint64_t previous = UINT64_MAX;
+        uint64_t previous = UINT64_MAX, next_report = 0;
         while (!shared.stop) {
           auto frame = shared.wait_new(previous);
           if (!frame) continue;
@@ -445,6 +446,13 @@ int main(int argc, char** argv) {
           ++shared.latency_hist[bucket];
           if (r.people.count) ++shared.person_results;
           r.alarm = region_alarm.update(r.id, r.timestamp, r.done, r.people);
+          // Trial counters belong to the inference thread, including live reports.
+          if (r.done >= next_report || r.alarm.event) {
+            std::ostringstream line;
+            region_alarm.report(line);
+            std::cout << line.str() << std::flush;
+            next_report = r.done + 2000000;
+          }
           if (r.alarm.event) {
             AlarmJob job;
             job.frame = frame;
