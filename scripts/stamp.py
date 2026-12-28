@@ -1,7 +1,8 @@
 """Reserve a distinct Linux board build number, even across build directories."""
-from pathlib import Path
+
 import re
 import sys
+from pathlib import Path
 
 
 def reserve(root):
@@ -11,10 +12,17 @@ def reserve(root):
     series, first = base.rsplit(".", 1)
     ledger = root / "artifacts" / "versions"
     ledger.mkdir(parents=True, exist_ok=True)
-    number = max([int(first) - 1] + [
-        int(p.suffix[1:]) for p in ledger.glob(series + ".*")
-        if p.suffix[1:].isdigit()
-    ]) + 1
+    number = (
+        max(
+            [int(first) - 1]
+            + [
+                int(p.suffix[1:])
+                for p in ledger.glob(series + ".*")
+                if p.suffix[1:].isdigit()
+            ]
+        )
+        + 1
+    )
     while True:
         version = f"{series}.{number}"
         try:

@@ -1,3 +1,5 @@
+#include "policy_comparison.h"
+#include <sstream>
 #include "region_alarm.h"
 #include <iostream>
 #include <stdexcept>
@@ -62,6 +64,22 @@ int main() {
     check(h.update(i, 1000000 + (i - 1) * 100000, 1050000 + (i - 1) * 100000, false).latched,
           "brief misses do not rearm");
   check(!h.update(12, 2100000, 2150000, false).latched, "continuous exit duration rearms");
+  RegionConfig base;
+  base.exit_margin_px = 32;
+  PolicyComparison policies(base);
+  int live = 0;
+  People people;
+  people.count = 1;
+  for (uint64_t i = 1; i <= 290; ++i) {
+    int x = i <= 110 ? 950 : i <= 135 ? 983 : i <= 245 ? 950 : i <= 270 ? 1001 : 950;
+    people.results[0].box = {x - 20, x + 20, 100, 500};
+    live += policies.update(i, i * 100000, i * 100000 + 60000, people).event;
+  }
+  std::ostringstream report;
+  policies.report(report);
+  check(live == 2 && report.str().find("events_0=3 exits_0=2 events_16=3 exits_16=2 events_32=2 "
+                                       "exits_32=1 events_48=1 exits_48=0") != std::string::npos,
+        "side-by-side margins");
   auto replay = [](int margin) {
     RegionConfig rule;
     rule.exit_margin_px = margin;

@@ -10,7 +10,6 @@ struct RegionSettings {
   RegionConfig rule;
 };
 RegionSettings load_region_settings(const std::string& path);
-bool people_in_region(const RegionConfig& config, const People& people, bool occupied);
 void draw_region_overlay(cv::Mat& image, const RegionSettings& settings, const People& people,
                          const AlarmDecision& decision, bool valid, uint64_t result_id);
 void draw_region_nv12(uint8_t* image, int stride, const RegionSettings& settings,

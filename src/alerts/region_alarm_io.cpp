@@ -75,13 +75,6 @@ RegionSettings load_region_settings(const std::string& path) {
     s.rule.exit_hold_us = uint64_t(number(file, "exit_hold_ms", 0, 60000)) * 1000;
   return s;
 }
-bool people_in_region(const RegionConfig& config, const People& people, bool occupied) {
-  for (int i = 0; i < people.count; ++i) {
-    const auto& b = people.results[i].box;
-    if (foot_in_region(config, b.left, b.top, b.right, b.bottom, occupied)) return true;
-  }
-  return false;
-}
 void draw_region_overlay(cv::Mat& image, const RegionSettings& settings, const People& people,
                          const AlarmDecision& d, bool valid, uint64_t result_id) {
   auto& c = settings.rule;

@@ -32,6 +32,7 @@
 #include "version.h"
 #include "mk_mediakit.h"
 #include "region_alarm_io.h"
+#include "policy_comparison.h"
 #include "camera.h"
 #include "detector.h"
 #include "replay.h"
@@ -270,6 +271,7 @@ int main(int argc, char** argv) {
     }
   }
 
+  PolicyComparison region_alarm(settings.rule);
   Shared shared;
   std::thread capture, infer, alarm_writer;
   uint64_t encoded = 0, annotated = 0, expired = 0, encode_skipped = 0, rate_skipped = 0,
@@ -282,7 +284,7 @@ int main(int argc, char** argv) {
     Avc encoder;
     Media media;
     std::unique_ptr<Replay> replay;
-    RegionAlarm region_alarm(settings.rule);
+
     detector.init(detector_options);
     encoder.open(fps);
     auto* enc_addr = encoder.pixels();
@@ -442,9 +444,7 @@ int main(int argc, char** argv) {
               std::min<uint64_t>((r.done - r.timestamp) / 1000, shared.latency_hist.size() - 1);
           ++shared.latency_hist[bucket];
           if (r.people.count) ++shared.person_results;
-          r.alarm = region_alarm.update(
-              r.id, r.timestamp, r.done,
-              people_in_region(settings.rule, r.people, region_alarm.occupied()));
+          r.alarm = region_alarm.update(r.id, r.timestamp, r.done, r.people);
           if (r.alarm.event) {
             AlarmJob job;
             job.frame = frame;
@@ -584,6 +584,7 @@ int main(int argc, char** argv) {
       break;
     }
   }
+  region_alarm.report(std::cout);
   std::cout << "FINAL elapsed_ms=" << (now_us() - start) / 1000 << " captured=" << shared.captured
             << " inferred=" << samples << " encoded=" << encoded
             << " inference_skipped=" << shared.skipped << " encode_skipped=" << encode_skipped

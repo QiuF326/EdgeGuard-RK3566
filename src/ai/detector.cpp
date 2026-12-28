@@ -36,7 +36,7 @@ void Detector::init(const DetectorOptions& value) {
   check(rknn_query(ctx, RKNN_QUERY_SDK_VERSION, &version, sizeof(version)) == 0,
         "RKNN version query failed");
   std::cout << "RKNN api=" << version.api_version << " driver=" << version.drv_version
-            << " decoder=" << "yolo11" << std::endl;
+            << " decoder=yolo11" << std::endl;
   rknn_input_output_num num{};
   check(rknn_query(ctx, RKNN_QUERY_IN_OUT_NUM, &num, sizeof(num)) == 0 && num.n_input == 1,
         "invalid model IO");
@@ -45,7 +45,8 @@ void Detector::init(const DetectorOptions& value) {
   check(rknn_query(ctx, RKNN_QUERY_INPUT_ATTR, &input, sizeof(input)) == 0,
         "input attr query failed");
   bool nchw = input.fmt == RKNN_TENSOR_NCHW;
-  check(input.n_dims == 4 && input.dims[nchw ? 1 : 3] == 3 && input.dims[nchw ? 2 : 1] == 640 &&
+  check((nchw || input.fmt == RKNN_TENSOR_NHWC) && input.n_dims == 4 && input.dims[0] == 1 &&
+            input.dims[nchw ? 1 : 3] == 3 && input.dims[nchw ? 2 : 1] == 640 &&
             input.dims[nchw ? 3 : 2] == 640,
         "expected 640x640 model");
   attrs.resize(num.n_output);

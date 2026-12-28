@@ -1,4 +1,5 @@
 """Optional notification on the analog output only. Never alter mixer levels."""
+
 import json
 import math
 import struct
@@ -13,8 +14,11 @@ def make_beep(path):
     with wave.open(str(path), "wb") as sound:
         sound.setparams((1, 2, rate, 0, "NONE", ""))
         samples = (
-            int(2600 * min(1, i / 440, (length - 1 - i) / 440)
-                * math.sin(2 * math.pi * 880 * i / rate))
+            int(
+                2600
+                * min(1, i / 440, (length - 1 - i) / 440)
+                * math.sin(2 * math.pi * 880 * i / rate)
+            )
             for i in range(length)
         )
         sound.writeframes(struct.pack("<" + "h" * length, *samples))
@@ -45,7 +49,7 @@ class Speaker:
         try:
             make_beep(sound)
             while True:
-                finishing = self.done.wait(.1)
+                finishing = self.done.wait(0.1)
                 pending = 0
                 if index.is_file():
                     with index.open("rb") as f:
@@ -62,8 +66,12 @@ class Speaker:
                     self.stats["coalesced"] += pending - 1
                     if self.mode == "analog":
                         try:
-                            subprocess.run(["paplay", "--device=AudioCodec-Playback", str(sound)],
-                                           timeout=2, check=True, capture_output=True)
+                            subprocess.run(
+                                ["paplay", "--device=AudioCodec-Playback", str(sound)],
+                                timeout=2,
+                                check=True,
+                                capture_output=True,
+                            )
                             self.stats["played"] += 1
                         except (OSError, subprocess.SubprocessError) as err:
                             self.stats["failed"] += 1

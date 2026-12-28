@@ -1,0 +1,104 @@
+{
+  "version": "2.1.2",
+  "run_id": "release212-20261228T085235Z-4008",
+  "binary_sha256": "0c38abc8cf2775153f89e46c89a0b158de6754e81564b61f74bba067c60daf9d",
+  "model_sha256": "6eaec18e9f2863723db9f6b366fad555290b1299a93ba6aa4c6acc7c1bea433b",
+  "runtime_sha256": "4b6cc575bedf8952b13db4b1190fa3b3d2ac213f00be774ff6ccd19d651970c0",
+  "capture_source": "camera",
+  "pipeline_metrics": {
+    "elapsed_ms": 45129,
+    "captured": 1149,
+    "inferred": 718,
+    "encoded": 1125,
+    "inference_skipped": 430,
+    "encode_skipped": 0,
+    "person_results": 0,
+    "annotated": 0,
+    "expired": 0,
+    "events_queued": 0,
+    "events_saved": 0,
+    "recoveries": 0,
+    "rate_skipped": 23,
+    "encode_work_us_avg": 9103,
+    "preprocess_us_avg": 3232,
+    "rknn_us_avg": 59421,
+    "postprocess_us_avg": 56,
+    "capture_to_result_p95_ms_upper": 102,
+    "interrupted": 0
+  },
+  "source_lf_sha256": {
+    "CMakeLists.txt": "7f480fc986ad830b39082b8d4b22b0a0903b2862a6577862e7fc3e99d7c76465",
+    "src/ai/detector.cpp": "1fe601bef30a284e87cfcd38b278c7655eca1b136576c7142ecb96ffa854458d",
+    "src/ai/detector.h": "c606fb41a126cb544652c5b285ca40a0dda5106549276d2c0e7860ade6d573bb",
+    "src/ai/people.h": "7357416e67c3d857f20188fc3696231034672ca9a5c9edd1a86b0367573a3164",
+    "src/ai/score_gate.h": "461108c71d56666f40299b6fa4bc5ad5967e5c86f6e46b557dddca4b4e6021e6",
+    "src/alerts/policy_comparison.h": "94e702f24db1b3dfb831a8f38d3de337a636ac66844183f9e5d8ad776d105e79",
+    "src/alerts/region_alarm.h": "b81ae8df1ab9cfc5d772e1cbb2e607b22d24ed3b367872bf3a66c3ac6e80c571",
+    "src/alerts/region_alarm_io.cpp": "15d20d465b233674012da75aefdb651ff7516fc4840f39b4fc945b44c4cd5ac4",
+    "src/alerts/region_alarm_io.h": "9aab81f734fbc9853dc16ffd3522eb159587d388d201e24a073700733cce8fd2",
+    "src/capture/camera.cpp": "7950fe420ccd6f14c7657926e850d09cc884c9744cf2a58d19e318f6d4a9c882",
+    "src/capture/camera.h": "e4dd667fa7cc7013f36198cc126fc64fe4456758ce93e5a070445537262d7cc8",
+    "src/capture/replay.cpp": "864289269385dcdd6bd2013595fa1f7deb9a3fb57d5fa34f62bd7c5a04717d86",
+    "src/capture/replay.h": "7a467ab09967a3a67675f98addcd95bd15fac30ced99353a83f4f95b3152ed1e",
+    "src/main.cpp": "712c6f4e99e3ac16d53b065424f398c6e23a082fa079e0b8bb5f39243b19944b",
+    "src/media/avc.cpp": "11d7d6e5ff751d1c0d52d336c4233c9aa8288420f289a44e5e0fd32fb66335de",
+    "src/media/avc.h": "a55dc8ffbea6f4dd9e7bfc8e78cc622f8735cc0b7faa1a74523d891c57876c0f"
+  },
+  "client": {
+    "decoded_frames": 347,
+    "stream_duration_seconds": 13.798,
+    "stream_pts_fps": 25.00362371358168,
+    "dimensions": [
+      [
+        1280,
+        720
+      ]
+    ],
+    "pts_errors_after_startup": 0,
+    "status": "PASS"
+  },
+  "synthetic_translation": {
+    "run_id": "margins-20261228T085122Z-3972",
+    "margin_comparison": {
+      "active_margin": 32,
+      "active_events": 2,
+      "events_0": 3,
+      "exits_0": 2,
+      "events_16": 3,
+      "exits_16": 2,
+      "events_32": 2,
+      "exits_32": 1,
+      "events_48": 1,
+      "exits_48": 0
+    },
+    "pipeline_metrics": {
+      "elapsed_ms": 29079,
+      "captured": 723,
+      "inferred": 479,
+      "encoded": 723,
+      "inference_skipped": 244,
+      "encode_skipped": 0,
+      "person_results": 479,
+      "annotated": 719,
+      "expired": 2,
+      "events_queued": 2,
+      "events_saved": 2,
+      "recoveries": 0,
+      "rate_skipped": 0,
+      "encode_work_us_avg": 10295,
+      "preprocess_us_avg": 3110,
+      "rknn_us_avg": 57279,
+      "postprocess_us_avg": 236,
+      "capture_to_result_p95_ms_upper": 100,
+      "interrupted": 0
+    },
+    "speaker": {
+      "mode": "dry-run",
+      "requests": 2,
+      "played": 0,
+      "failed": 0,
+      "coalesced": 0,
+      "worker_alive": false
+    }
+  }
+}
