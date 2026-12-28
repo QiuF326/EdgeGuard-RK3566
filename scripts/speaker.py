@@ -6,6 +6,7 @@ import struct
 import subprocess
 import threading
 import wave
+from pathlib import Path
 
 
 def make_beep(path):
@@ -24,6 +25,15 @@ def make_beep(path):
         sound.writeframes(struct.pack("<" + "h" * length, *samples))
 
 
+def play(sound):
+    subprocess.run(
+        ["paplay", "--device=AudioCodec-Playback", "--volume=55000", str(sound)],
+        timeout=6,
+        check=True,
+        capture_output=True,
+    )
+
+
 class Speaker:
     def __init__(self, run, mode):
         self.run = run
@@ -39,7 +49,7 @@ class Speaker:
     def stop(self):
         self.done.set()
         if self.worker.ident is not None:
-            self.worker.join(timeout=3)
+            self.worker.join(timeout=7)
         return dict(self.stats, worker_alive=self.worker.is_alive())
 
     def watch(self):
@@ -47,7 +57,13 @@ class Speaker:
         sound = self.run / "alert.wav"
         cursor = 0
         try:
-            make_beep(sound)
+            voice = Path(__file__).resolve().parents[1] / "config/entry.wav"
+            if voice.is_file():
+                sound = voice
+                self.stats["cue"] = "entry.wav"
+            else:
+                make_beep(sound)
+                self.stats["cue"] = "tone"
             while True:
                 finishing = self.done.wait(0.1)
                 pending = 0
@@ -66,18 +82,14 @@ class Speaker:
                     self.stats["coalesced"] += pending - 1
                     if self.mode == "analog":
                         try:
-                            subprocess.run(
-                                ["paplay", "--device=AudioCodec-Playback", str(sound)],
-                                timeout=2,
-                                check=True,
-                                capture_output=True,
-                            )
+                            play(sound)
                             self.stats["played"] += 1
+                            print("SPEAKER_PLAYED", sound.name, flush=True)
                         except (OSError, subprocess.SubprocessError) as err:
                             self.stats["failed"] += 1
                             self.stats["error"] = str(err)
                 if finishing:
                     return
-        except (OSError, ValueError, KeyError) as err:
+        except Exception as err:
             self.stats["failed"] += 1
             self.stats["error"] = str(err)

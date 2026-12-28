@@ -19,7 +19,7 @@ class Audio(unittest.TestCase):
             speaker.start()
             stats = speaker.stop()
             self.assertFalse(stats["worker_alive"])
-            if mode != "off":
+            if mode != "off" and stats.get("cue") == "tone":
                 with wave.open(str(root / "alert.wav")) as audio:
                     self.assertEqual(audio.getnframes(), 11025)
             return stats

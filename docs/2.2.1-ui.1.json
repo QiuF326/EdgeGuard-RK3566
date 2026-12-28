@@ -1,0 +1,58 @@
+{
+  "version": "2.2.1",
+  "binary_sha256": "86f06d23cff3f6e9d344f48dbe9635aa8fdb612ccf7c83f45be35f6ea686ba70",
+  "run_id": "hdmi-20261228T101902Z-5336",
+  "pipeline_metrics": {
+    "elapsed_ms": 180127,
+    "captured": 4593,
+    "inferred": 2384,
+    "encoded": 4500,
+    "inference_skipped": 2208,
+    "encode_skipped": 0,
+    "person_results": 1409,
+    "annotated": 2671,
+    "expired": 0,
+    "events_queued": 2,
+    "events_saved": 2,
+    "recoveries": 0,
+    "rate_skipped": 92,
+    "encode_work_us_avg": 10139,
+    "preprocess_us_avg": 3208,
+    "rknn_us_avg": 72179,
+    "postprocess_us_avg": 91,
+    "capture_to_result_p95_ms_upper": 114,
+    "interrupted": 0
+  },
+  "margin_comparison": {
+    "active_margin": 32,
+    "active_events": 2,
+    "events_0": 2,
+    "exits_0": 2,
+    "events_16": 2,
+    "exits_16": 2,
+    "events_32": 2,
+    "exits_32": 2,
+    "events_48": 2,
+    "exits_48": 2
+  },
+  "speaker": {
+    "mode": "analog",
+    "requests": 2,
+    "played": 2,
+    "failed": 0,
+    "coalesced": 0,
+    "cue": "entry.wav",
+    "worker_alive": false
+  },
+  "capture_source": "camera",
+  "model_sha256": "6eaec18e9f2863723db9f6b366fad555290b1299a93ba6aa4c6acc7c1bea433b",
+  "runtime_sha256": "4b6cc575bedf8952b13db4b1190fa3b3d2ac213f00be774ff6ccd19d651970c0",
+  "ui_revision": "ui.1",
+  "hdmi_frames_submitted": 2133,
+  "scope": "Real camera. Player exit code only. No acoustic confirmation.",
+  "scripts_sha256": {
+    "scripts/hdmi.py": "09d78d51cc234599be6c6976dd5c527da541b89d5361740d8188b5890c0d567f",
+    "scripts/speaker.py": "e99361627e030c35898f36aba3d76dcfe43d912d155ff8ad9218fa54d7a7f2e6",
+    "scripts/run-terminal.py": "b19ff133437819998b934597af39418e9f9fa6bc616ee9785b752c4ce0ba9be7"
+  }
+}

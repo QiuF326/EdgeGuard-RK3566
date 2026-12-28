@@ -72,7 +72,7 @@ sudo python3 scripts/configure-camera-25fps.py
 python3 scripts/run-terminal.py --seconds 60 --speaker off
 ```
 
-需要 3.5 mm 本地提示时把 off 改成 analog，先检查音量。使用 AudioCodec-Playback，播放 250 ms 短提示音。每次成功入库后异步检查，合并同一轮通知，超时两秒终止播放器。声音失败单独记账。音箱不接入 RTSP。命令须以普通用户运行，按 Ctrl+C 结束。
+需要 3.5 mm 本地提示时把 off 改成 analog，先检查音量。使用 AudioCodec-Playback，优先播放 config/entry.wav，缺少文件时播放 250 ms 短提示音。每次成功入库后异步检查，合并同一轮通知，超时六秒终止播放器。声音失败单独记账。音箱不接入 RTSP。命令须以普通用户运行，按 Ctrl+C 结束。
 
 局域网客户端可用 VLC 打开 `rtsp://<板端IP>:8554/live/camera`。也可在装有 PyAV、Pillow 的电脑上运行以下命令。
 
@@ -81,3 +81,16 @@ python3 scripts/monitor-rtsp.py artifacts/client --url "rtsp://${BOARD_IP}:8554/
 ```
 
 运行时会开放无鉴权 RTSP 服务，只在可信且获准的局域网测试。抓图、日志和事件保存在本地 artifacts/，按需清理。无自动保留期限。不要把摄像头、事件和模型文件提交到仓库。
+
+
+## HDMI 控制台
+
+依赖 X11、GTK 3、python3-gi、GStreamer 1.0、RTSP、H.264 parser、videorate、mppvideodec、ximagesink 和中文字体。当前窗口按 2560×1440 显示器设计。先停止占用摄像头或 8554 端口的其他程序。
+
+```bash
+DISPLAY=:0 python3 scripts/hdmi.py --speaker
+```
+
+先点「音箱自检」，再点「启动摄像头」。勾选提醒后启动才对该轮生效。窗口默认单轮 300 秒，结束保留结果，可再启动。停止、退出或 Esc 均可结束采集。如需回放，把前面的示例生成路径设为 artifacts/stress。回放不播放真实告警。
+
+本地自备短语音放 config/entry.wav，建议单声道、不超过 4 秒。仓库不分发合成语音。无此文件时使用内置短鸣。若无声音，检查音箱供电、物理音量、接线、当前用户 PulseAudio 会话和 pactl list short sinks。回放请求成功只说明操作系统播放器正常返回。

@@ -9,6 +9,9 @@ import sys
 import time
 from pathlib import Path
 import gi
+import threading
+import tempfile
+from speaker import play, make_beep
 
 gi.require_version("Gdk", "3.0")
 gi.require_version("Gtk", "3.0")
@@ -129,6 +132,7 @@ class Console:
             row.pack_end(self.counts[margin], False, False, 0)
             column.add(row)
         self.sound = Gtk.CheckButton(label="3.5 mm 音箱提醒")
+        self.sound.set_active(args.speaker)
         column.pack_end(self.sound, False, False, 0)
         footer = box(False, 14)
         self.info = label("摄像头与回放互斥   ·   Esc 退出")
@@ -146,6 +150,9 @@ class Console:
             btn.connect("clicked", callback)
             self.buttons.append(btn)
             footer.add(btn)
+        test = Gtk.Button(label="音箱自检")
+        test.connect("clicked", self.test_sound)
+        footer.add(test)
         self.buttons[0].set_name("start")
         page.add(footer)
         self.window.show_all()
@@ -154,6 +161,30 @@ class Console:
         GLib.timeout_add(250, self.tick)
         if args.start:
             GLib.idle_add(self.start, args.start)
+
+    def test_sound(self, button):
+        button.set_sensitive(False)
+        button.set_label("播放中")
+
+        def finish(message):
+            button.set_label(message)
+            button.set_sensitive(True)
+            return False
+
+        def worker():
+            try:
+                with tempfile.TemporaryDirectory() as folder:
+                    path = ROOT / "config/entry.wav"
+                    if not path.exists():
+                        path = Path(folder) / "test.wav"
+                        make_beep(path)
+                    play(path)
+                GLib.idle_add(finish, "已送出 · 再试")
+            except Exception as exc:
+                print("AUDIO_ERROR", exc, flush=True)
+                GLib.idle_add(finish, "播放失败 · 重试")
+
+        threading.Thread(target=worker, daemon=True).start()
 
     def key(self, window, event):
         if event.keyval == Gdk.KEY_Escape:
@@ -216,7 +247,7 @@ class Console:
         self.player_started = True
         try:
             self.pipe = Gst.parse_launch(
-                "rtspsrc location=rtsp://127.0.0.1:8554/live/camera protocols=tcp latency=90 ! rtph264depay ! h264parse ! mppvideodec ! queue max-size-buffers=2 leaky=downstream ! videorate drop-only=true ! video/x-raw,framerate=12/1 ! videoconvert ! identity name=meter ! ximagesink name=screen sync=false"
+                "rtspsrc location=rtsp://127.0.0.1:8554/live/camera protocols=tcp latency=90 ! rtph264depay ! h264parse ! mppvideodec format=BGRx ! queue max-size-buffers=2 leaky=downstream ! videorate drop-only=true ! video/x-raw,framerate=12/1 ! identity name=meter ! ximagesink name=screen sync=false"
             )
             self.pipe.get_by_name("meter").connect("handoff", self.on_frame)
             sink = self.pipe.get_by_name("screen")
@@ -330,6 +361,7 @@ class Console:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--speaker", action="store_true")
     parser.add_argument("--start", choices=["demo", "camera"])
     parser.add_argument("--seconds", type=int, default=300)
     parser.add_argument("--exit-when-done", action="store_true")
