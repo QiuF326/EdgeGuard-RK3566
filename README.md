@@ -86,3 +86,4 @@ ctest --test-dir build-host -V
 | 如何少报重复事件又保留重入 | [告警状态机](src/alerts/region_alarm.h) · [同帧对照](src/alerts/policy_comparison.h) |
 | 如何硬编码和本地提醒 | [MPP 编码器](src/media/avc.cpp) · [异步提示音](scripts/speaker.py) |
 | 如何核对正在运行的版本 | [构建编号](scripts/stamp.py) · [归档](scripts/archive-build.py) · [测量入口](scripts/run-terminal.py) |
+| 如何比较三款模型和警戒区裁剪 | [端侧 AI 对照实验](docs/model-lab.md) |
